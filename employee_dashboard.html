@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - EMS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo" style="width: 50px; height: 50px; font-size: 20px; margin: 0 auto 10px;">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>EMS</h3>
+                <p>Employee Portal</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#profile" class="menu-item">
+                    <i class="fas fa-user-circle"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="#attendance" class="menu-item">
+                    <i class="fas fa-clock"></i>
+                    <span>My Attendance</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-list-alt"></i>
+                    <span>Activity Logs</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div style="padding: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <button id="logoutBtn" class="logout-btn" style="width: 100%;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div>
+                    <h1>My Dashboard</h1>
+                    <p style="color: var(--secondary); margin-top: 5px;">Welcome back, <span class="user-name">Employee</span>!</p>
+                </div>
+                <div class="user-info">
+                    <div class="user-details">
+                        <div class="name user-name">Employee Name</div>
+                        <div class="role user-role">employee</div>
+                    </div>
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card primary">
+                    <div class="icon"><i class="fas fa-id-card"></i></div>
+                    <h3>View</h3>
+                    <p>Profile Summary</p>
+                </div>
+                <div class="stat-card success">
+                    <div class="icon"><i class="fas fa-calendar-check"></i></div>
+                    <h3 id="attendanceSummary">0</h3>
+                    <p>Days Present This Month</p>
+                </div>
+                <div class="stat-card warning">
+                    <div class="icon"><i class="fas fa-star"></i></div>
+                    <h3 id="performanceStatus">Good</h3>
+                    <p>Performance Status</p>
+                </div>
+                <div class="stat-card" style="background: rgba(59, 130, 246, 0.1);">
+                    <div class="icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3 id="notificationsCount">0</h3>
+                    <p>Notifications</p>
+                </div>
+            </div>
+
+            <!-- Profile -->
+            <div class="card" id="profile">
+                <div class="card-header">
+                    <h3><i class="fas fa-user-circle"></i> My Profile</h3>
+                </div>
+                <div class="card-body">
+                    <div id="profileDetails" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                        <div>
+                            <label style="color: var(--secondary); font-size: 12px; text-transform: uppercase;">Full Name</label>
+                            <p id="profileName" style="font-size: 18px; font-weight: 600; margin-top: 5px;">-</p>
+                        </div>
+                        <div>
+                            <label style="color: var(--secondary); font-size: 12px; text-transform: uppercase;">Employee ID</label>
+                            <p id="profileEmpCode" style="font-size: 18px; font-weight: 600; margin-top: 5px;">-</p>
+                        </div>
+                        <div>
+                            <label style="color: var(--secondary); font-size: 12px; text-transform: uppercase;">Email</label>
+                            <p id="profileEmail" style="font-size: 16px; margin-top: 5px;">-</p>
+                        </div>
+                        <div>
+                            <label style="color: var(--secondary); font-size: 12px; text-transform: uppercase;">Department</label>
+                            <p id="profileDepartment" style="font-size: 16px; margin-top: 5px;">-</p>
+                        </div>
+                        <div>
+                            <label style="color: var(--secondary); font-size: 12px; text-transform: uppercase;">Position</label>
+                            <p id="profilePosition" style="font-size: 16px; margin-top: 5px;">-</p>
+                        </div>
+                        <div>
+                            <label style="color: var(--secondary); font-size: 12px; text-transform: uppercase;">Contact</label>
+                            <p id="profileContact" style="font-size: 16px; margin-top: 5px;">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance -->
+            <div class="card" id="attendance">
+                <div class="card-header">
+                    <h3><i class="fas fa-clock"></i> My Attendance</h3>
+                    <div>
+                        <input type="month" id="attendanceMonth" class="search-input" style="width: auto; display: inline-block;">
+                        <button class="btn btn-sm" onclick="loadEmployeeAttendance()">
+                            <i class="fas fa-filter"></i> Filter
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time In</th>
+                                    <th>Time Out</th>
+                                    <th>Status</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTableBody">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; padding: 40px;">
+                                        <p style="color: var(--secondary);">No attendance records found</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance -->
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-chart-line"></i> My Performance</h3>
+                    <span class="badge badge-success">ML Analysis</span>
+                </div>
+                <div class="card-body">
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center;">
+                        <div style="padding: 20px; background: #f8fafc; border-radius: 12px;">
+                            <div style="font-size: 36px; font-weight: bold; color: var(--primary);" id="perfAttendance">95%</div>
+                            <div style="color: var(--secondary); margin-top: 5px;">Attendance Rate</div>
+                        </div>
+                        <div style="padding: 20px; background: #f8fafc; border-radius: 12px;">
+                            <div style="font-size: 36px; font-weight: bold; color: var(--success);" id="perfScore">85</div>
+                            <div style="color: var(--secondary); margin-top: 5px;">Performance Score</div>
+                        </div>
+                        <div style="padding: 20px; background: #f8fafc; border-radius: 12px;">
+                            <div style="font-size: 36px; font-weight: bold; color: var(--warning);" id="perfLevel">High</div>
+                            <div style="color: var(--secondary); margin-top: 5px;">Performance Level</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; padding: 15px; background: #dbeafe; border-radius: 8px; border-left: 4px solid var(--primary);">
+                        <p style="font-size: 14px; color: #1e40af;">
+                            <i class="fas fa-info-circle"></i> 
+                            <strong>ML Analysis:</strong> Your performance is calculated based on attendance patterns and punctuality.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.getElementById('attendanceMonth').value = new Date().toISOString().slice(0, 7);
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadEmployeeProfile();
+            loadEmployeeAttendance();
+        });
+    </script>
+</body>
+</html>
